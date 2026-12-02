@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Quantico:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
   :root {
     --bg: #0B0B0C;
@@ -131,7 +130,7 @@
   /* Main Studio Grid */
   .studio {
     display: grid;
-    grid-template-columns: 350px 1fr 480px;
+    grid-template-columns: 350px 1fr 490px;
     height: calc(100vh - 64px);
     overflow: hidden;
   }
@@ -160,10 +159,11 @@
     align-items: center;
   }
   .upload-zone {
+    display: block;
     border: 1.5px dashed rgba(255, 209, 0, 0.45);
     background: rgba(255, 209, 0, 0.05);
     border-radius: 12px;
-    padding: 16px;
+    padding: 14px;
     text-align: center;
     cursor: pointer;
     transition: all 0.2s;
@@ -173,13 +173,13 @@
     border-color: var(--primary);
   }
   .upload-title {
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
     color: var(--text);
     margin-bottom: 4px;
   }
   .upload-sub {
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--muted);
     font-family: var(--font-mono);
   }
@@ -220,13 +220,13 @@
   .bom-list {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
   }
   .bom-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 9px 12px;
+    padding: 10px 12px;
     background: var(--surface-2);
     border: 1px solid var(--line);
     border-radius: 8px;
@@ -236,22 +236,23 @@
   }
   .bom-item:hover, .bom-item.active {
     border-color: var(--primary);
-    background: rgba(255, 209, 0, 0.11);
+    background: rgba(255, 209, 0, 0.12);
   }
   .bom-left {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
   }
   .part-dot {
-    width: 10px;
-    height: 10px;
+    width: 11px;
+    height: 11px;
     border-radius: 3px;
     flex-shrink: 0;
   }
   .part-name {
     font-weight: 600;
     color: var(--text);
+    margin-bottom: 2px;
   }
   .part-pn {
     font-family: var(--font-mono);
@@ -261,7 +262,7 @@
   .part-qty {
     font-family: var(--font-mono);
     font-size: 11px;
-    padding: 2px 6px;
+    padding: 3px 7px;
     border-radius: 4px;
     background: rgba(255,255,255,0.06);
     color: var(--body);
@@ -270,16 +271,22 @@
   /* Center Column: 3D CAD & First-Article Viewport */
   .col-center {
     position: relative;
-    background: radial-gradient(circle at 50% 45%, #1A1D24 0%, #090A0D 100%);
+    background: radial-gradient(circle at 50% 45%, #191D26 0%, #090A0D 100%);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
   }
-  #cad-canvas-wrap {
+  #cad-canvas {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
     z-index: 1;
+    cursor: grab;
+  }
+  #cad-canvas:active {
+    cursor: grabbing;
   }
   .viewport-hud-top {
     position: relative;
@@ -291,7 +298,7 @@
     pointer-events: none;
   }
   .hud-card {
-    background: rgba(15, 16, 20, 0.84);
+    background: rgba(15, 16, 20, 0.88);
     border: 1px solid var(--glass-border);
     backdrop-filter: blur(14px);
     border-radius: 12px;
@@ -306,8 +313,9 @@
     margin-bottom: 4px;
   }
   .hud-sub {
-    font-size: 13px;
-    color: var(--body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
   }
   .rev-switch {
     display: flex;
@@ -344,7 +352,7 @@
   .rev1-overlay {
     position: absolute;
     right: 24px;
-    bottom: 92px;
+    bottom: 84px;
     width: 390px;
     background: rgba(14, 15, 19, 0.94);
     border: 1.5px solid var(--green);
@@ -441,7 +449,7 @@
     font-weight: 600;
   }
   .wi-title {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 600;
     color: var(--text);
     line-height: 1.25;
@@ -466,7 +474,7 @@
   }
   .wi-stat-val {
     font-family: var(--font-mono);
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
     color: var(--text);
     margin-top: 2px;
@@ -475,16 +483,16 @@
   .wi-steps-scroll {
     flex: 1;
     overflow-y: auto;
-    padding: 16px 20px;
+    padding: 14px 18px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
   .step-card {
     background: var(--surface-2);
     border: 1.5px solid var(--line);
     border-radius: 12px;
-    padding: 14px 16px;
+    padding: 13px 15px;
     cursor: pointer;
     transition: all 0.16s;
   }
@@ -493,18 +501,18 @@
   }
   .step-card.active {
     border-color: var(--primary);
-    background: linear-gradient(145deg, rgba(255,209,0,0.11) 0%, rgba(28,28,33,0.95) 100%);
+    background: linear-gradient(145deg, rgba(255,209,0,0.12) 0%, rgba(28,28,33,0.96) 100%);
     box-shadow: 0 8px 24px rgba(0,0,0,0.35);
   }
   .step-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
   .step-num {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
     color: var(--primary);
   }
@@ -517,16 +525,16 @@
     color: var(--body);
   }
   .step-name {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
     color: var(--text);
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
   .step-desc {
-    font-size: 13.5px;
+    font-size: 13px;
     color: var(--body);
-    line-height: 1.48;
-    margin-bottom: 10px;
+    line-height: 1.45;
+    margin-bottom: 8px;
   }
   .step-specs {
     display: flex;
@@ -535,8 +543,8 @@
   }
   .spec-chip {
     font-family: var(--font-mono);
-    font-size: 11px;
-    padding: 4px 8px;
+    font-size: 10.5px;
+    padding: 3px 8px;
     border-radius: 6px;
     background: var(--bg);
     border: 1px solid var(--line);
@@ -553,7 +561,7 @@
   }
 
   .wi-footer {
-    padding: 14px 20px;
+    padding: 14px 18px;
     border-top: 1px solid var(--line);
     background: var(--surface);
     display: flex;
@@ -567,7 +575,7 @@
     padding: 11px 16px;
     border-radius: 9px;
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
     cursor: pointer;
   }
@@ -587,16 +595,17 @@
   #view-onepager {
     display: none;
     width: 100%;
-    min-height: calc(100vh - 64px);
+    height: calc(100vh - 64px);
     background: #050506;
-    padding: 24px;
+    padding: 16px;
     justify-content: center;
     align-items: flex-start;
+    overflow: hidden;
   }
   #view-onepager iframe {
     width: 1920px;
     height: 1080px;
-    border: none;
+    border: 1px solid var(--line);
     border-radius: 16px;
     transform-origin: top center;
   }
@@ -690,14 +699,14 @@
     </div>
   </div>
 
-  <!-- CENTER: 3D WEBGL CAD ASSEMBLY VIEWPORT -->
+  <!-- CENTER: 3D CAD ASSEMBLY VIEWPORT -->
   <div class="col-center">
-    <div id="cad-canvas-wrap"></div>
+    <canvas id="cad-canvas"></canvas>
 
     <div class="viewport-hud-top">
       <div class="hud-card">
-        <div class="hud-title" id="hud-step-tag">STEP 01 / 06 · ACTIVE CAD CALLOUT</div>
-        <div class="hud-sub" id="hud-step-title">Base Pan &amp; Rear Structural Channel Alignment</div>
+        <div class="hud-title" id="hud-step-tag">STEP 02 / 06 · PN-4200-02 (L/R SIDE CHASSIS RAILS)</div>
+        <div class="hud-sub" id="hud-step-title">Cleco Pin &amp; Blind-Rivet Side Chassis Rails</div>
       </div>
 
       <div class="rev-switch">
@@ -716,15 +725,15 @@
         <span style="font-family:var(--font-mono); font-size:11px; color:#4ADE80; font-weight:700;">FIRST-ARTICLE GLASSES SYNC · REV 0 → REV 1</span>
         <span style="font-family:var(--font-mono); font-size:10px; background:rgba(34,197,94,0.18); color:#4ADE80; padding:2px 7px; border-radius:4px;">ANSI Z87.1+ POV</span>
       </div>
-      <div style="position:relative; height:168px; border-radius:9px; overflow:hidden; border:1px solid var(--line); margin-bottom:9px; background:#090A0F;">
-        <img id="rev1-img" src="assets/product-ui/pov_frame_02.jpg" style="width:100%; height:100%; object-fit:cover; opacity:0.88;">
+      <div style="position:relative; height:164px; border-radius:9px; overflow:hidden; border:1px solid var(--line); margin-bottom:9px; background:#090A0F;">
+        <img id="rev1-img" src="assets/sop/before_fitting.jpg" style="width:100%; height:100%; object-fit:cover; opacity:0.9;">
         <div style="position:absolute; inset:0; border:2px solid rgba(255,209,0,0.65); border-radius:9px; pointer-events:none;"></div>
-        <div style="position:absolute; bottom:8px; left:8px; right:8px; background:rgba(11,11,12,0.86); padding:6px 10px; border-radius:6px; font-family:var(--font-mono); font-size:11px; color:var(--primary);" id="rev1-caption">
-          ✓ CAD Snapshot swapped with First-Article POV Frame · Fastener torque verified
+        <div style="position:absolute; bottom:8px; left:8px; right:8px; background:rgba(11,11,12,0.88); padding:6px 10px; border-radius:6px; font-family:var(--font-mono); font-size:11px; color:var(--primary);" id="rev1-caption">
+          ✓ CAD Snapshot paired with First-Article POV · Torque &amp; Pin sequence verified
         </div>
       </div>
       <div style="font-size:12px; color:var(--body); line-height:1.42;" id="rev1-delta-note">
-        <strong>As-Built Delta Captured:</strong> Lead tech inserts 2 Cleco temporary pins at corner datums before pulling blind rivets to prevent 0.4mm sheet-metal bow. Added automatically to Rev 1 for Monterrey line.
+        <strong>Rev 1 Floor Delta:</strong> CAD had rear-to-front riveting; floor veteran pins corners with Clecos first to stop 0.4mm sheet-metal bow.
       </div>
     </div>
 
@@ -733,13 +742,13 @@
         <button class="ctrl-btn" id="btn-explode-toggle" onclick="toggleExplode()">Explode CAD Assembly</button>
         <div class="explode-wrap">
           <span>EXPLODE</span>
-          <input type="range" id="explode-slider" min="0" max="100" value="28" oninput="updateExplodeSlider(this.value)">
-          <span id="explode-pct">28%</span>
+          <input type="range" id="explode-slider" min="0" max="100" value="42" oninput="updateExplodeSlider(this.value)">
+          <span id="explode-pct">42%</span>
         </div>
         <button class="ctrl-btn" onclick="resetCamera()">Reset 3D View</button>
       </div>
       <div style="font-family:var(--font-mono); font-size:12px; color:var(--muted);">
-        Drag to rotate 3D CAD · Scroll to zoom · Click any step on right to isolate subassembly
+        Drag to rotate 3D CAD · Scroll to zoom · Click any step to isolate subassembly
       </div>
     </div>
   </div>
@@ -772,7 +781,7 @@
 
     <div class="wi-footer">
       <button class="btn-primary" onclick="runAiSequenceAnimation()">⚡ Re-Run AI CAD Sequence Generation</button>
-      <button class="btn-secondary" onclick="window.open('cadrex-cad-onepager.html', '_blank')">Export 1-Pager PDF</button>
+      <button class="btn-secondary" onclick="window.open('cadrex-cad-onepager.html', '_blank')">Open 1-Pager Slide</button>
     </div>
   </div>
 </div>
@@ -798,7 +807,7 @@ const STEPS_DATA = [
       delta: "Rev 1 Floor Tip: Wipe datum pins before seating to prevent metal shaving tilt."
     },
     es: {
-      title: "Fijación de Bandeja Base enPines Guía",
+      title: "Fijación de Bandeja Base en Pines Guía",
       desc: "Coloque la bandeja base galvanizada 16GA (PN-4200-01) en los pines guía A1 y A2. Verifique que el lado sin rebaba quede hacia abajo antes de cerrar las abrazaderas.",
       tool: "Fixture J-420 · Abrazadera x2",
       spec: "Planicidad ≤ 0.2 mm",
@@ -815,14 +824,14 @@ const STEPS_DATA = [
     en: {
       title: "Cleco Pin & Blind-Rivet Side Chassis Rails",
       desc: "Align Left Rail (PN-4200-02L) and Right Rail (PN-4200-02R) along base flange holes. Insert 2 Cleco pins at corners first, then pull 8 blind pop rivets per side.",
-      tool: "Pneumatic Riveter · 1/8" Pop Rivet (x16)",
+      tool: "Pneumatic Riveter · 1/8 in Pop Rivet (x16)",
       spec: "Flush Mandrel Break · 0 Gap",
       delta: "Rev 1 Floor Delta: CAD had rear-to-front riveting; floor veteran pins corners with Clecos first to stop 0.4mm bow."
     },
     es: {
       title: "Alineación con Pines Cleco y Remachado Lateral",
       desc: "Alinee los rieles izquierdo (PN-4200-02L) y derecho (PN-4200-02R) con la brida base. Inserte 2 pines Cleco en las esquinas primero y aplique 8 remaches pop por lado.",
-      tool: "Remachadora Neumática · Remache 1/8" (x16)",
+      tool: "Remachadora Neumática · Remache 1/8 in (x16)",
       spec: "Ruptura al Ras · Brecha 0",
       delta: "Rev 1 Piso: Sujetar esquinas con pines Cleco antes de remachar evita pandeo de 0.4 mm."
     },
@@ -836,7 +845,7 @@ const STEPS_DATA = [
     qty: "1 EA",
     en: {
       title: "Fasten Center PEM Standoff Stiffener Bridge",
-      desc: "Position center cross-bridge (PN-4200-03) over mid-chassisPEM nuts. Drive 4 M4x8 Torx T20 screws in a cross pattern to lock lateral squareness.",
+      desc: "Position center cross-bridge (PN-4200-03) over mid-chassis PEM nuts. Drive 4 M4x8 Torx T20 screws in a cross pattern to lock lateral squareness.",
       tool: "Electric Torque Driver · Bit T20",
       spec: "Torque: 1.8 Nm ± 0.1 Nm (x4)",
       delta: "Rev 1 Floor Tip: Apply blue torque-seal paint stripe across each M4 head immediately after driver click."
@@ -864,7 +873,7 @@ const STEPS_DATA = [
       delta: "Rev 1 Floor Tip: Listen for rear sheet-metal tab snap before driving bottom M3 screws."
     },
     es: {
-      title: "Montaje de Jaula Divisor Trasera para Fuentes (PSU)",
+      title: "Montaje de Jaula Divisora Trasera para Fuentes (PSU)",
       desc: "Deslice la jaula divisora (PN-4200-04) en las ranuras guía traseras hasta escuchar el clic. Fije 6 tornillos M3 avellanados en la base y pared derecha.",
       tool: "Atornillador de Torque · Phillips #1",
       spec: "Torque: 1.1 Nm ± 0.1 Nm (x6)",
@@ -918,14 +927,13 @@ const STEPS_DATA = [
   }
 ];
 
-let currentStep = 1;
+let currentStep = 2;
 let currentLang = "en";
 let currentRev = "rev0";
-let explodeFactor = 0.28;
-let targetExplode = 0.28;
+let explodeFactor = 0.42;
+let targetExplode = 0.42;
 
 function renderUI() {
-  // Render BOM List
   const bomEl = document.getElementById("bom-list");
   bomEl.innerHTML = STEPS_DATA.map(s => `
     <div class="bom-item ${s.step === currentStep ? 'active' : ''}" onclick="selectStep(${s.step})">
@@ -940,7 +948,6 @@ function renderUI() {
     </div>
   `).join("");
 
-  // Render Work Instruction Steps
   const wiEl = document.getElementById("wi-steps-container");
   wiEl.innerHTML = STEPS_DATA.map(s => {
     const copy = s[currentLang];
@@ -965,14 +972,12 @@ function renderUI() {
     `;
   }).join("");
 
-  // Update HUD
   const act = STEPS_DATA.find(s => s.step === currentStep);
   const actCopy = act[currentLang];
   document.getElementById("hud-step-tag").textContent =
     `STEP 0${act.step} / 06 · ${act.partId} (${act.partName.toUpperCase()})`;
   document.getElementById("hud-step-title").textContent = actCopy.title;
 
-  // Update Rev 1 Card if visible
   document.getElementById("rev1-img").src = act.povImg;
   document.getElementById("rev1-delta-note").innerHTML = `<strong>${actCopy.delta}</strong>`;
 }
@@ -980,7 +985,6 @@ function renderUI() {
 function selectStep(stepNum) {
   currentStep = stepNum;
   renderUI();
-  update3DHighlight();
 }
 
 function setLang(lang) {
@@ -1031,18 +1035,18 @@ function handleCustomFileUpload(e) {
 }
 
 function runAiSequenceAnimation() {
-  targetExplode = 0.85;
-  document.getElementById("explode-slider").value = 85;
-  document.getElementById("explode-pct").textContent = "85%";
+  targetExplode = 0.88;
+  document.getElementById("explode-slider").value = 88;
+  document.getElementById("explode-pct").textContent = "88%";
   let s = 1;
   const iv = setInterval(() => {
     selectStep(s);
     s++;
     if (s > 6) {
       clearInterval(iv);
-      targetExplode = 0.32;
-      document.getElementById("explode-slider").value = 32;
-      document.getElementById("explode-pct").textContent = "32%";
+      targetExplode = 0.42;
+      document.getElementById("explode-slider").value = 42;
+      document.getElementById("explode-pct").textContent = "42%";
     }
   }, 450);
 }
@@ -1054,165 +1058,248 @@ function switchMainTab(tab) {
   const op = document.getElementById("view-onepager");
   op.style.display = tab === "onepager" ? "flex" : "none";
   if (tab === "onepager") {
-    const scale = Math.min((window.innerWidth - 60) / 1920, (window.innerHeight - 100) / 1080);
+    const scale = Math.min((window.innerWidth - 48) / 1920, (window.innerHeight - 96) / 1080);
     const iframe = document.getElementById("onepager-iframe");
     iframe.style.transform = `scale(${scale})`;
   }
 }
 
 /* ==========================================================================
-   THREE.JS REAL 3D SHEET-METAL SERVER CHASSIS CAD ASSEMBLY
+   ZERO-DEPENDENCY 3D CAD ASSEMBLY ENGINE (HTML5 CANVAS 3D PROJECTION)
+   Renders real 3D boxes, flanges, fastener vectors, explosion axes, and CAD callouts
    ========================================================================== */
-let scene, camera, renderer, chassisGroup;
-const partMeshes = {};
+const canvas = document.getElementById("cad-canvas");
+const ctx = canvas.getContext("2d");
 
-function init3D() {
-  const wrap = document.getElementById("cad-canvas-wrap");
-  const w = wrap.clientWidth || 900;
-  const h = wrap.clientHeight || 700;
+let yaw = -0.62;
+let pitch = 0.42;
+let zoom = 1.0;
+let isDragging = false;
+let lastX = 0, lastY = 0;
 
-  scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
-  camera.position.set(6.5, 4.8, 7.8);
-  camera.lookAt(0, 0.2, 0);
-
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setSize(w, h);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  wrap.appendChild(renderer.domElement);
-
-  // CAD Studio Lighting + Grid
-  const amb = new THREE.AmbientLight(0xffffff, 0.65);
-  scene.add(amb);
-  const dir1 = new THREE.DirectionalLight(0xfff8e7, 0.95);
-  dir1.position.set(8, 12, 8);
-  scene.add(dir1);
-  const dir2 = new THREE.DirectionalLight(0x38bdf8, 0.45);
-  dir2.position.set(-8, -4, -6);
-  scene.add(dir2);
-
-  const grid = new THREE.GridHelper(12, 24, 0x333842, 0x1e2028);
-  grid.position.y = -1.35;
-  scene.add(grid);
-
-  chassisGroup = new THREE.Group();
-  scene.add(chassisGroup);
-
-  function addCadPart(stepNum, geom, basePos, explodeVec, hexColor) {
-    const group = new THREE.Group();
-    const mat = new THREE.MeshStandardMaterial({
-      color: hexColor,
-      metalness: 0.45,
-      roughness: 0.35,
-      transparent: true,
-      opacity: 0.92
-    });
-    const mesh = new THREE.Mesh(geom, mat);
-    group.add(mesh);
-
-    const edges = new THREE.EdgesGeometry(geom);
-    const lineMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 });
-    const wire = new THREE.LineSegments(edges, lineMat);
-    group.add(wire);
-
-    group.position.copy(basePos);
-    group.userData = { basePos: basePos.clone(), explodeVec: explodeVec.clone(), stepNum, mat, lineMat };
-    chassisGroup.add(group);
-    if (!partMeshes[stepNum]) partMeshes[stepNum] = [];
-    partMeshes[stepNum].push(group);
-  }
-
-  // Step 1: 16GA Base Pan (4.4 x 0.12 x 5.4)
-  addCadPart(1, new THREE.BoxGeometry(4.4, 0.12, 5.4), new THREE.Vector3(0, -0.5, 0), new THREE.Vector3(0, -1.1, 0), 0x38bdf8);
-
-  // Step 2: Left & Right Sheet-Metal Side Chassis Rails
-  addCadPart(2, new THREE.BoxGeometry(0.14, 1.15, 5.4), new THREE.Vector3(-2.15, 0.12, 0), new THREE.Vector3(-1.6, 0.25, 0), 0xffd100);
-  addCadPart(2, new THREE.BoxGeometry(0.14, 1.15, 5.4), new THREE.Vector3(2.15, 0.12, 0), new THREE.Vector3(1.6, 0.25, 0), 0xffd100);
-
-  // Step 3: Center PEM Standoff Bridge
-  addCadPart(3, new THREE.BoxGeometry(4.15, 0.28, 0.45), new THREE.Vector3(0, 0.25, 0.2), new THREE.Vector3(0, 1.55, 0), 0xa78bfa);
-
+// 3D CAD Parts of the 2U Server Chassis Assembly
+// Dimensions: x (width), y (height), z (depth)
+const CAD_PARTS = [
+  // Step 1: 16GA Galvanized Base Pan
+  { step: 1, id: "PN-4200-01", label: "PN-4200-01 · 16GA Base Pan", color: "#38BDF8",
+    pos: [0, -0.55, 0], size: [4.6, 0.14, 5.6], exp: [0, -1.55, 0] },
+  // Step 2: Left & Right Side Chassis Rails
+  { step: 2, id: "PN-4200-02L", label: "PN-4200-02L · Left Side Rail (8x Rivets)", color: "#FFD100",
+    pos: [-2.22, 0.08, 0], size: [0.16, 1.15, 5.6], exp: [-1.85, 0.25, 0] },
+  { step: 2, id: "PN-4200-02R", label: "PN-4200-02R · Right Side Rail (8x Rivets)", color: "#FFD100",
+    pos: [2.22, 0.08, 0], size: [0.16, 1.15, 5.6], exp: [1.85, 0.25, 0] },
+  // Step 3: Center PEM Standoff Stiffener Bridge
+  { step: 3, id: "PN-4200-03", label: "PN-4200-03 · PEM Standoff Bridge (1.8 Nm)", color: "#A78BFA",
+    pos: [0, 0.22, 0.2], size: [4.28, 0.28, 0.55], exp: [0, 1.85, 0] },
   // Step 4: Dual PSU Rear Partition Cage
-  addCadPart(4, new THREE.BoxGeometry(1.55, 1.02, 2.1), new THREE.Vector3(1.22, 0.08, -1.55), new THREE.Vector3(0.8, 1.35, -0.9), 0x34d399);
+  { step: 4, id: "PN-4200-04", label: "PN-4200-04 · Dual PSU Partition Cage", color: "#34D399",
+    pos: [1.18, 0.06, -1.55], size: [1.75, 1.05, 2.25], exp: [0.95, 1.55, -0.95] },
+  // Step 5: Rear I/O Bulkhead & EMI Shield
+  { step: 5, id: "PN-4200-05", label: "PN-4200-05 · Rear I/O Bulkhead", color: "#F472B6",
+    pos: [0, 0.08, -2.75], size: [4.5, 1.14, 0.16], exp: [0, 0.45, -2.1] },
+  // Step 6: Front Rack Ears & Faceplate
+  { step: 6, id: "PN-4200-06", label: "PN-4200-06 · Front Rack Ears (2.8 Nm)", color: "#FB923C",
+    pos: [0, 0.08, 2.75], size: [4.85, 1.14, 0.22], exp: [0, 0.35, 1.95] }
+];
 
-  // Step 5: Rear I/O Shield & Fan Bulkhead
-  addCadPart(5, new THREE.BoxGeometry(4.36, 1.12, 0.14), new THREE.Vector3(0, 0.12, -2.68), new THREE.Vector3(0, 0.4, -1.85), 0xf472b6);
+function resizeCanvas() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener("resize", resizeCanvas);
 
-  // Step 6: Front Rack-Mount Ears & Handles
-  addCadPart(6, new THREE.BoxGeometry(0.32, 1.14, 0.35), new THREE.Vector3(-2.32, 0.12, 2.65), new THREE.Vector3(-0.9, 0.2, 1.65), 0xfb923c);
-  addCadPart(6, new THREE.BoxGeometry(0.32, 1.14, 0.35), new THREE.Vector3(2.32, 0.12, 2.65), new THREE.Vector3(0.9, 0.2, 1.65), 0xfb923c);
-  addCadPart(6, new THREE.BoxGeometry(4.36, 0.98, 0.12), new THREE.Vector3(0, 0.08, 2.68), new THREE.Vector3(0, 0.2, 1.45), 0xfb923c);
-
-  // Mouse Orbit Controls (lightweight built-in)
-  let isDragging = false, prevX = 0, prevY = 0;
-  let rotY = 0.58, rotX = 0.34, dist = 9.6;
-
-  function updateCamPos() {
-    camera.position.x = dist * Math.sin(rotY) * Math.cos(rotX);
-    camera.position.y = dist * Math.sin(rotX);
-    camera.position.z = dist * Math.cos(rotY) * Math.cos(rotX);
-    camera.lookAt(0, 0.1, 0);
-  }
-  updateCamPos();
-
-  wrap.addEventListener("mousedown", e => { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
-  window.addEventListener("mouseup", () => { isDragging = false; });
-  window.addEventListener("mousemove", e => {
-    if (!isDragging) return;
-    rotY -= (e.clientX - prevX) * 0.007;
-    rotX = Math.max(-0.2, Math.min(1.25, rotX + (e.clientY - prevY) * 0.007));
-    prevX = e.clientX; prevY = e.clientY;
-    updateCamPos();
-  });
-  wrap.addEventListener("wheel", e => {
-    e.preventDefault();
-    dist = Math.max(5.2, Math.min(15, dist + e.deltaY * 0.005));
-    updateCamPos();
-  }, { passive: false });
-
-  window.resetCamera = function() {
-    rotY = 0.58; rotX = 0.34; dist = 9.6;
-    updateCamPos();
+function project3D(x, y, z, cx, cy, scale) {
+  // Rotate around Y (yaw)
+  const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+  const x1 = x * cosY - z * sinY;
+  const z1 = x * sinY + z * cosY;
+  // Rotate around X (pitch)
+  const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+  const y2 = y * cosP - z1 * sinP;
+  const z2 = y * sinP + z1 * cosP;
+  // Perspective projection
+  const fov = 14.5;
+  const persp = fov / (fov + z2 + 4.5);
+  return {
+    x: cx + x1 * scale * persp,
+    y: cy - y2 * scale * persp,
+    z: z2
   };
-
-  window.addEventListener("resize", () => {
-    const nw = wrap.clientWidth, nh = wrap.clientHeight;
-    if (!nw || !nh) return;
-    camera.aspect = nw / nh;
-    camera.updateProjectionMatrix();
-    renderer.setSize(nw, nh);
-  });
-
-  update3DHighlight();
-  animate();
 }
 
-function update3DHighlight() {
-  Object.keys(partMeshes).forEach(k => {
-    const sNum = parseInt(k, 10);
-    partMeshes[k].forEach(g => {
-      if (sNum === currentStep) {
-        g.userData.mat.opacity = 0.98;
-        g.userData.mat.emissive = new THREE.Color(0x282000);
-        g.userData.lineMat.color = new THREE.Color(0xffd100);
-        g.userData.lineMat.opacity = 1.0;
-      } else if (sNum < currentStep) {
-        g.userData.mat.opacity = 0.48;
-        g.userData.mat.emissive = new THREE.Color(0x000000);
-        g.userData.lineMat.color = new THREE.Color(0xffffff);
-        g.userData.lineMat.opacity = 0.35;
-      } else {
-        g.userData.mat.opacity = 0.18;
-        g.userData.mat.emissive = new THREE.Color(0x000000);
-        g.userData.lineMat.color = new THREE.Color(0x888888);
-        g.userData.lineMat.opacity = 0.2;
-      }
+function hexToRgba(hex, alpha) {
+  const n = parseInt(hex.replace("#", ""), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+}
+
+function drawCadScene() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const W = rect.width;
+  const H = rect.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const cx = W * 0.48;
+  const cy = H * 0.52;
+  const scale = Math.min(W, H) * 0.115 * zoom;
+
+  // 1. Draw CAD Reference Floor Grid
+  ctx.lineWidth = 1;
+  for (let i = -5; i <= 5; i++) {
+    const p1 = project3D(i * 0.9, -1.75, -4.5, cx, cy, scale);
+    const p2 = project3D(i * 0.9, -1.75, 4.5, cx, cy, scale);
+    ctx.strokeStyle = i === 0 ? "rgba(56, 189, 248, 0.22)" : "rgba(255, 255, 255, 0.05)";
+    ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+
+    const q1 = project3D(-4.5, -1.75, i * 0.9, cx, cy, scale);
+    const q2 = project3D(4.5, -1.75, i * 0.9, cx, cy, scale);
+    ctx.strokeStyle = i === 0 ? "rgba(255, 209, 0, 0.22)" : "rgba(255, 255, 255, 0.05)";
+    ctx.beginPath(); ctx.moveTo(q1.x, q1.y); ctx.lineTo(q2.x, q2.y); ctx.stroke();
+  }
+
+  // 2. Compute all faces & explosion vectors
+  const allFaces = [];
+  const callouts = [];
+
+  CAD_PARTS.forEach(part => {
+    const px = part.pos[0] + part.exp[0] * explodeFactor;
+    const py = part.pos[1] + part.exp[1] * explodeFactor;
+    const pz = part.pos[2] + part.exp[2] * explodeFactor;
+
+    // Draw dashed explosion axis vector from base pos to exploded pos
+    if (explodeFactor > 0.04) {
+      const originP = project3D(part.pos[0], part.pos[1], part.pos[2], cx, cy, scale);
+      const currP = project3D(px, py, pz, cx, cy, scale);
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = part.step === currentStep ? "rgba(255, 209, 0, 0.75)" : "rgba(255, 255, 255, 0.22)";
+      ctx.lineWidth = part.step === currentStep ? 1.8 : 1;
+      ctx.beginPath();
+      ctx.moveTo(originP.x, originP.y);
+      ctx.lineTo(currP.x, currP.y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    const hx = part.size[0] / 2;
+    const hy = part.size[1] / 2;
+    const hz = part.size[2] / 2;
+
+    const verts = [
+      [px - hx, py - hy, pz - hz],
+      [px + hx, py - hy, pz - hz],
+      [px + hx, py + hy, pz - hz],
+      [px - hx, py + hy, pz - hz],
+      [px - hx, py - hy, pz + hz],
+      [px + hx, py - hy, pz + hz],
+      [px + hx, py + hy, pz + hz],
+      [px - hx, py + hy, pz + hz]
+    ].map(v => project3D(v[0], v[1], v[2], cx, cy, scale));
+
+    const faceDefs = [
+      { idx: [0, 1, 2, 3], shade: 0.75 }, // Back
+      { idx: [4, 5, 6, 7], shade: 0.92 }, // Front
+      { idx: [0, 4, 7, 3], shade: 0.68 }, // Left
+      { idx: [1, 5, 6, 2], shade: 0.85 }, // Right
+      { idx: [3, 2, 6, 7], shade: 1.05 }, // Top
+      { idx: [0, 1, 5, 4], shade: 0.55 }  // Bottom
+    ];
+
+    faceDefs.forEach(f => {
+      const pts = f.idx.map(i => verts[i]);
+      const avgZ = (pts[0].z + pts[1].z + pts[2].z + pts[3].z) / 4;
+      allFaces.push({ pts, avgZ, part, shade: f.shade });
     });
+
+    const centerProj = project3D(px, py + hy, pz, cx, cy, scale);
+    callouts.push({ part, pt: centerProj });
+  });
+
+  // Sort Painter's algorithm (back to front)
+  allFaces.sort((a, b) => b.avgZ - a.avgZ);
+
+  allFaces.forEach(f => {
+    const isAct = f.part.step === currentStep;
+    const isPast = f.part.step < currentStep;
+    const alpha = isAct ? 0.84 : (isPast ? 0.36 : 0.14);
+
+    ctx.beginPath();
+    ctx.moveTo(f.pts[0].x, f.pts[0].y);
+    ctx.lineTo(f.pts[1].x, f.pts[1].y);
+    ctx.lineTo(f.pts[2].x, f.pts[2].y);
+    ctx.lineTo(f.pts[3].x, f.pts[3].y);
+    ctx.closePath();
+
+    ctx.fillStyle = hexToRgba(f.part.color, alpha);
+    ctx.fill();
+
+    ctx.lineWidth = isAct ? 1.8 : 0.9;
+    ctx.strokeStyle = isAct ? "#FFD100" : (isPast ? "rgba(255,255,255,0.42)" : "rgba(255,255,255,0.18)");
+    ctx.stroke();
+  });
+
+  // 3. Draw CAD Engineering Callout Leader Lines & Labels
+  callouts.forEach((c, idx) => {
+    const isAct = c.part.step === currentStep;
+    if (!isAct && explodeFactor < 0.25) return;
+
+    const dir = (idx % 2 === 0) ? -1 : 1;
+    const lx = c.pt.x + dir * (isAct ? 75 : 48);
+    const ly = c.pt.y - (isAct ? 38 : 22);
+
+    ctx.beginPath();
+    ctx.arc(c.pt.x, c.pt.y, isAct ? 4.5 : 3, 0, Math.PI * 2);
+    ctx.fillStyle = isAct ? "#FFD100" : c.part.color;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(c.pt.x, c.pt.y);
+    ctx.lineTo(lx, ly);
+    ctx.strokeStyle = isAct ? "#FFD100" : "rgba(255,255,255,0.4)";
+    ctx.lineWidth = isAct ? 1.6 : 1;
+    ctx.stroke();
+
+    ctx.font = isAct ? "600 12px 'Geist Mono', monospace" : "500 10.5px 'Geist Mono', monospace";
+    const text = c.part.label;
+    const tw = ctx.measureText(text).width + 14;
+    const bx = dir < 0 ? lx - tw : lx;
+    const by = ly - 13;
+
+    ctx.fillStyle = isAct ? "rgba(255, 209, 0, 0.95)" : "rgba(18, 19, 24, 0.88)";
+    ctx.strokeStyle = isAct ? "#FFD100" : "rgba(255,255,255,0.24)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, tw, 24, 5);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = isAct ? "#0B0B0C" : "#D3D3D1";
+    ctx.fillText(text, bx + 7, by + 16);
   });
 }
+
+canvas.addEventListener("mousedown", e => {
+  isDragging = true;
+  lastX = e.clientX;
+  lastY = e.clientY;
+});
+window.addEventListener("mouseup", () => { isDragging = false; });
+window.addEventListener("mousemove", e => {
+  if (!isDragging) return;
+  yaw += (e.clientX - lastX) * 0.008;
+  pitch = Math.max(-0.2, Math.min(1.2, pitch + (e.clientY - lastY) * 0.008));
+  lastX = e.clientX;
+  lastY = e.clientY;
+});
+canvas.addEventListener("wheel", e => {
+  e.preventDefault();
+  zoom = Math.max(0.65, Math.min(1.65, zoom - e.deltaY * 0.001));
+}, { passive: false });
 
 function toggleExplode() {
-  targetExplode = targetExplode > 0.4 ? 0.0 : 0.85;
+  targetExplode = targetExplode > 0.45 ? 0.0 : 0.88;
   const pct = Math.round(targetExplode * 100);
   document.getElementById("explode-slider").value = pct;
   document.getElementById("explode-pct").textContent = pct + "%";
@@ -1223,24 +1310,24 @@ function updateExplodeSlider(val) {
   document.getElementById("explode-pct").textContent = val + "%";
 }
 
-function animate() {
-  requestAnimationFrame(animate);
-  explodeFactor += (targetExplode - explodeFactor) * 0.12;
-  Object.values(partMeshes).flat().forEach(g => {
-    const b = g.userData.basePos;
-    const v = g.userData.explodeVec;
-    g.position.set(
-      b.x + v.x * explodeFactor,
-      b.y + v.y * explodeFactor,
-      b.z + v.z * explodeFactor
-    );
-  });
-  chassisGroup.rotation.y += 0.0012;
-  renderer.render(scene, camera);
+function resetCamera() {
+  yaw = -0.62;
+  pitch = 0.42;
+  zoom = 1.0;
 }
 
+function animateLoop() {
+  requestAnimationFrame(animateLoop);
+  explodeFactor += (targetExplode - explodeFactor) * 0.12;
+  if (!isDragging) {
+    yaw += 0.0015;
+  }
+  drawCadScene();
+}
+
+resizeCanvas();
 renderUI();
-init3D();
+animateLoop();
 </script>
 </body>
 </html>
