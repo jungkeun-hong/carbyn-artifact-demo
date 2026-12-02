@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carbyn Build Studio · CAD-to-Work Instruction & First-Article Sync (Cadrex Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Quantico:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+  :root {
+    --bg: #0B0B0C;
+    --surface: #141417;
+    --surface-2: #1C1C21;
+    --text: #F4F4F2;
+    --body: #D3D3D1;
+    --muted: #8C8C8A;
+    --line: rgba(255, 255, 255, 0.12);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --primary: #FFD100;
+    --green: #22C55E;
+    --cyan: #38BDF8;
+    --amber: #F59E0B;
+    --ink: #0B0B0C;
+    --font-sans: 'Helvetica Now Display', 'Helvetica Neue', 'Pretendard', -apple-system, sans-serif;
+    --font-mono: 'Geist Mono', monospace;
+    --font-wordmark: 'Quantico', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* Top Navigation Bar */
+  .nav {
+    height: 64px;
+    background: rgba(20, 20, 23, 0.94);
+    border-bottom: 1px solid var(--line);
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(16px);
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .wordmark {
+    display: flex;
+    align-items: baseline;
+    font-family: var(--font-wordmark);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    color: #FFF;
+  }
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(255, 209, 0, 0.14);
+    color: var(--primary);
+    border: 1px solid rgba(255, 209, 0, 0.35);
+    font-weight: 600;
+  }
+  .mode-tabs {
+    display: flex;
+    gap: 8px;
+    background: #0B0B0C;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .mode-tab {
+    background: transparent;
+    color: var(--body);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 7px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mode-tab.active {
+    background: var(--primary);
+    color: var(--ink);
+  }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .lang-toggle {
+    display: flex;
+    background: #0B0B0C;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .lang-btn {
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    padding: 6px 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lang-btn.active {
+    background: rgba(255, 209, 0, 0.2);
+    color: var(--primary);
+  }
+
+  /* Main Studio Grid */
+  .studio {
+    display: grid;
+    grid-template-columns: 350px 1fr 480px;
+    height: calc(100vh - 64px);
+    overflow: hidden;
+  }
+
+  /* Left Column: CAD & BOM Intake */
+  .col-left {
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .panel-sec {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sec-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .upload-zone {
+    border: 1.5px dashed rgba(255, 209, 0, 0.45);
+    background: rgba(255, 209, 0, 0.05);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .upload-zone:hover {
+    background: rgba(255, 209, 0, 0.1);
+    border-color: var(--primary);
+  }
+  .upload-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .upload-sub {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+  .input-mode-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .input-pill {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px;
+    text-align: left;
+    cursor: pointer;
+    color: var(--text);
+    transition: all 0.15s;
+  }
+  .input-pill.active {
+    border-color: var(--primary);
+    background: rgba(255, 209, 0, 0.1);
+  }
+  .input-pill-title {
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 3px;
+  }
+  .input-pill-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  /* BOM Tree */
+  .bom-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .bom-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .bom-item:hover, .bom-item.active {
+    border-color: var(--primary);
+    background: rgba(255, 209, 0, 0.11);
+  }
+  .bom-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .part-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .part-name {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .part-pn {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .part-qty {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.06);
+    color: var(--body);
+  }
+
+  /* Center Column: 3D CAD & First-Article Viewport */
+  .col-center {
+    position: relative;
+    background: radial-gradient(circle at 50% 45%, #1A1D24 0%, #090A0D 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  #cad-canvas-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .viewport-hud-top {
+    position: relative;
+    z-index: 10;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+  }
+  .hud-card {
+    background: rgba(15, 16, 20, 0.84);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px);
+    border-radius: 12px;
+    padding: 12px 16px;
+    pointer-events: auto;
+  }
+  .hud-title {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .hud-sub {
+    font-size: 13px;
+    color: var(--body);
+  }
+  .rev-switch {
+    display: flex;
+    gap: 8px;
+    pointer-events: auto;
+  }
+  .rev-btn {
+    background: rgba(15, 16, 20, 0.88);
+    border: 1px solid var(--glass-border);
+    color: var(--body);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.18s;
+  }
+  .rev-btn.active-rev0 {
+    background: rgba(255, 209, 0, 0.16);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .rev-btn.active-rev1 {
+    background: rgba(34, 197, 94, 0.18);
+    border-color: var(--green);
+    color: #4ADE80;
+  }
+
+  /* Overlay for Rev 1 Shop Floor First-Article Comparison */
+  .rev1-overlay {
+    position: absolute;
+    right: 24px;
+    bottom: 92px;
+    width: 390px;
+    background: rgba(14, 15, 19, 0.94);
+    border: 1.5px solid var(--green);
+    border-radius: 14px;
+    padding: 14px;
+    z-index: 15;
+    display: none;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+  }
+  .rev1-overlay.visible {
+    display: block;
+  }
+
+  .viewport-hud-bottom {
+    position: relative;
+    z-index: 10;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(180deg, transparent 0%, rgba(11,11,12,0.92) 45%);
+  }
+  .cad-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ctrl-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--glass-border);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ctrl-btn:hover, .ctrl-btn.active {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .explode-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--glass-border);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .explode-wrap input[type=range] {
+    accent-color: var(--primary);
+    width: 110px;
+    cursor: pointer;
+  }
+
+  /* Right Column: Generated Work Instruction Steps */
+  .col-right {
+    background: var(--surface);
+    border-left: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .wi-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(28, 28, 33, 0.6);
+  }
+  .wi-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .wi-doc-id {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .wi-status-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 209, 0, 0.16);
+    color: var(--primary);
+    border: 1px solid rgba(255, 209, 0, 0.4);
+    font-weight: 600;
+  }
+  .wi-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+  .wi-stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .wi-stat-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .wi-stat-lbl {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .wi-stat-val {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 2px;
+  }
+
+  .wi-steps-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .step-card {
+    background: var(--surface-2);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .step-card:hover {
+    border-color: rgba(255, 209, 0, 0.5);
+  }
+  .step-card.active {
+    border-color: var(--primary);
+    background: linear-gradient(145deg, rgba(255,209,0,0.11) 0%, rgba(28,28,33,0.95) 100%);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+  .step-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .step-source-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.07);
+    color: var(--body);
+  }
+  .step-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .step-desc {
+    font-size: 13.5px;
+    color: var(--body);
+    line-height: 1.48;
+    margin-bottom: 10px;
+  }
+  .step-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .spec-chip {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--body);
+  }
+  .spec-chip.torque {
+    border-color: rgba(255, 209, 0, 0.4);
+    color: var(--primary);
+  }
+  .spec-chip.delta {
+    border-color: rgba(34, 197, 94, 0.55);
+    background: rgba(34, 197, 94, 0.12);
+    color: #4ADE80;
+  }
+
+  .wi-footer {
+    padding: 14px 20px;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    display: flex;
+    gap: 10px;
+  }
+  .btn-primary {
+    flex: 1;
+    background: var(--primary);
+    color: var(--ink);
+    border: none;
+    padding: 11px 16px;
+    border-radius: 9px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-secondary {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--glass-border);
+    padding: 11px 14px;
+    border-radius: 9px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* 1-Pager Embedded View */
+  #view-onepager {
+    display: none;
+    width: 100%;
+    min-height: calc(100vh - 64px);
+    background: #050506;
+    padding: 24px;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  #view-onepager iframe {
+    width: 1920px;
+    height: 1080px;
+    border: none;
+    border-radius: 16px;
+    transform-origin: top center;
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Navigation -->
+<div class="nav">
+  <div class="brand-row">
+    <div class="wordmark">
+      <span>C</span>
+      <svg width="20" height="20" viewBox="0 0 134.8 133.4" xmlns="http://www.w3.org/2000/svg" style="margin:0 1px;">
+        <polygon points="67.4 0 0 133.4 32.8 133.4 67.4 64.9 101.8 133.4 134.8 133.4" fill="#FFFFFF" />
+        <polygon points="67.5 81.9 48.5 120.2 86.4 120.2" fill="#FFCD11" />
+      </svg>
+      <span>RBYN</span>
+    </div>
+    <span class="badge">CADREX NPI STUDIO · PRE-PART CAD TO REV 1 FLOOR SYNC</span>
+  </div>
+
+  <div class="mode-tabs">
+    <button class="mode-tab active" id="tab-demo" onclick="switchMainTab('demo')">1 · Interactive CAD → Work Instruction Demo</button>
+    <button class="mode-tab" id="tab-onepager" onclick="switchMainTab('onepager')">2 · Executive 1-Pager Slide (1920×1080)</button>
+  </div>
+
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="lang-en" onclick="setLang('en')">EN (US NPI)</button>
+      <button class="lang-btn" id="lang-es" onclick="setLang('es')">ES-MX (Monterrey)</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW 1: INTERACTIVE 3D CAD -> WORK INSTRUCTION DEMO -->
+<div class="studio" id="view-demo">
+
+  <!-- LEFT: CAD & BOM INTAKE -->
+  <div class="col-left">
+    <div class="panel-sec">
+      <div class="sec-label">
+        <span>01 · PRE-PART CAD INTAKE</span>
+        <span id="intake-badge" style="color:#4ADE80;">LOADED</span>
+      </div>
+      <label class="upload-zone" for="cad-file-input">
+        <input type="file" id="cad-file-input" style="display:none" accept=".step,.stp,.sldasm,.stl,.jt,.mp4,.csv" onchange="handleCustomFileUpload(event)">
+        <div class="upload-title" id="upload-filename">CX-4200_2U_Server_Chassis.SLDASM</div>
+        <div class="upload-sub" id="upload-meta">SolidWorks Assembly · 32 Sheet-Metal Parts + Hardware BOM</div>
+      </label>
+
+      <div class="input-mode-pills">
+        <div class="input-pill active" id="pill-cad" onclick="selectInputMethod('cad')">
+          <div class="input-pill-title">
+            <span>A · Direct 3D CAD + BOM</span>
+            <span style="color:var(--primary);font-family:var(--font-mono);">3 min</span>
+          </div>
+          <div class="input-pill-desc">Parse .SLDASM / .STEP tree &amp; auto-sequence exploded steps.</div>
+        </div>
+        <div class="input-pill" id="pill-screen" onclick="selectInputMethod('screen')">
+          <div class="input-pill-title">
+            <span>B · CAD Screen Capture</span>
+            <span style="color:var(--primary);font-family:var(--font-mono);">Live Voice</span>
+          </div>
+          <div class="input-pill-desc">ME rotates SolidWorks model &amp; narrates; AI extracts steps.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-sec" style="flex:1;">
+      <div class="sec-label">
+        <span>02 · PARSED MBOM &amp; FASTENER TREE</span>
+        <span>6 SUBASSEMBLIES</span>
+      </div>
+      <div class="bom-list" id="bom-list"></div>
+    </div>
+
+    <div class="panel-sec" style="background: rgba(255,209,0,0.05);">
+      <div class="sec-label"><span>CADREX ROI SNAPSHOT (PER NPI PROCEDURE)</span></div>
+      <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:6px;">
+        <span style="color:var(--muted);">Manual SolidWorks → PowerPoint:</span>
+        <span style="font-family:var(--font-mono); color:#F87171;">7.5 hrs ($245)</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:6px;">
+        <span style="color:var(--muted);">Carbyn Rev 0 (CAD) + Rev 1 (Glasses):</span>
+        <span style="font-family:var(--font-mono); color:#4ADE80;">12 mins ($6)</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:12.5px;">
+        <span style="color:var(--muted);">Annual Scale (1,000 SOPs / 5 Plants):</span>
+        <span style="font-family:var(--font-mono); color:var(--primary); font-weight:700;">7,300 hrs saved/yr</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CENTER: 3D WEBGL CAD ASSEMBLY VIEWPORT -->
+  <div class="col-center">
+    <div id="cad-canvas-wrap"></div>
+
+    <div class="viewport-hud-top">
+      <div class="hud-card">
+        <div class="hud-title" id="hud-step-tag">STEP 01 / 06 · ACTIVE CAD CALLOUT</div>
+        <div class="hud-sub" id="hud-step-title">Base Pan &amp; Rear Structural Channel Alignment</div>
+      </div>
+
+      <div class="rev-switch">
+        <button class="rev-btn active-rev0" id="btn-rev0" onclick="setRevisionMode('rev0')">
+          <span>● REV 0 · Pre-Part 3D CAD Draft</span>
+        </button>
+        <button class="rev-btn" id="btn-rev1" onclick="setRevisionMode('rev1')">
+          <span>◉ REV 1 · Sync First-Article Glasses POV</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- REV 1 First-Article Shop Floor Sync Card -->
+    <div class="rev1-overlay" id="rev1-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span style="font-family:var(--font-mono); font-size:11px; color:#4ADE80; font-weight:700;">FIRST-ARTICLE GLASSES SYNC · REV 0 → REV 1</span>
+        <span style="font-family:var(--font-mono); font-size:10px; background:rgba(34,197,94,0.18); color:#4ADE80; padding:2px 7px; border-radius:4px;">ANSI Z87.1+ POV</span>
+      </div>
+      <div style="position:relative; height:168px; border-radius:9px; overflow:hidden; border:1px solid var(--line); margin-bottom:9px; background:#090A0F;">
+        <img id="rev1-img" src="assets/product-ui/pov_frame_02.jpg" style="width:100%; height:100%; object-fit:cover; opacity:0.88;">
+        <div style="position:absolute; inset:0; border:2px solid rgba(255,209,0,0.65); border-radius:9px; pointer-events:none;"></div>
+        <div style="position:absolute; bottom:8px; left:8px; right:8px; background:rgba(11,11,12,0.86); padding:6px 10px; border-radius:6px; font-family:var(--font-mono); font-size:11px; color:var(--primary);" id="rev1-caption">
+          ✓ CAD Snapshot swapped with First-Article POV Frame · Fastener torque verified
+        </div>
+      </div>
+      <div style="font-size:12px; color:var(--body); line-height:1.42;" id="rev1-delta-note">
+        <strong>As-Built Delta Captured:</strong> Lead tech inserts 2 Cleco temporary pins at corner datums before pulling blind rivets to prevent 0.4mm sheet-metal bow. Added automatically to Rev 1 for Monterrey line.
+      </div>
+    </div>
+
+    <div class="viewport-hud-bottom">
+      <div class="cad-controls">
+        <button class="ctrl-btn" id="btn-explode-toggle" onclick="toggleExplode()">Explode CAD Assembly</button>
+        <div class="explode-wrap">
+          <span>EXPLODE</span>
+          <input type="range" id="explode-slider" min="0" max="100" value="28" oninput="updateExplodeSlider(this.value)">
+          <span id="explode-pct">28%</span>
+        </div>
+        <button class="ctrl-btn" onclick="resetCamera()">Reset 3D View</button>
+      </div>
+      <div style="font-family:var(--font-mono); font-size:12px; color:var(--muted);">
+        Drag to rotate 3D CAD · Scroll to zoom · Click any step on right to isolate subassembly
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: GENERATED WORK INSTRUCTION -->
+  <div class="col-right">
+    <div class="wi-header">
+      <div class="wi-meta-row">
+        <span class="wi-doc-id" id="wi-doc-id">WI-CADREX-4200 · REV 0 (PRE-PART CAD DRAFT)</span>
+        <span class="wi-status-pill" id="wi-status-pill">GENERATED IN 2M 40S</span>
+      </div>
+      <div class="wi-title" id="wi-main-title">2U Rack Server Chassis Sheet-Metal Subassembly</div>
+      <div class="wi-stats-bar">
+        <div class="wi-stat-box">
+          <div class="wi-stat-lbl">PARTS / BOM</div>
+          <div class="wi-stat-val">32 PCS (100%)</div>
+        </div>
+        <div class="wi-stat-box">
+          <div class="wi-stat-lbl">EST. CYCLE TIME</div>
+          <div class="wi-stat-val">14m 20s</div>
+        </div>
+        <div class="wi-stat-box">
+          <div class="wi-stat-lbl">TARGET LINE</div>
+          <div class="wi-stat-val" id="wi-target-plant">US NPI → MTY MX</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wi-steps-scroll" id="wi-steps-container"></div>
+
+    <div class="wi-footer">
+      <button class="btn-primary" onclick="runAiSequenceAnimation()">⚡ Re-Run AI CAD Sequence Generation</button>
+      <button class="btn-secondary" onclick="window.open('cadrex-cad-onepager.html', '_blank')">Export 1-Pager PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW 2: EMBEDDED 1920x1080 1-PAGER -->
+<div id="view-onepager">
+  <iframe src="cadrex-cad-onepager.html" id="onepager-iframe"></iframe>
+</div>
+
+<script>
+const STEPS_DATA = [
+  {
+    step: 1,
+    partId: "PN-4200-01",
+    color: "#38BDF8",
+    partName: "16GA Galvanized Base Pan",
+    qty: "1 EA",
+    en: {
+      title: "Fixture Base Pan & Datum Lock",
+      desc: "Seat 16GA galvanized base pan (PN-4200-01) onto station fixture pins A1 and A2. Verify burrs face down before locking toggle clamps.",
+      tool: "Fixture J-420 · Toggle Clamp x2",
+      spec: "Datum Flatness ≤ 0.2 mm",
+      delta: "Rev 1 Floor Tip: Wipe datum pins before seating to prevent metal shaving tilt."
+    },
+    es: {
+      title: "Fijación de Bandeja Base enPines Guía",
+      desc: "Coloque la bandeja base galvanizada 16GA (PN-4200-01) en los pines guía A1 y A2. Verifique que el lado sin rebaba quede hacia abajo antes de cerrar las abrazaderas.",
+      tool: "Fixture J-420 · Abrazadera x2",
+      spec: "Planicidad ≤ 0.2 mm",
+      delta: "Rev 1 Piso: Limpie los pines guía antes de colocar la pieza para evitar desnivel."
+    },
+    povImg: "assets/product-ui/pov_frame_02.jpg"
+  },
+  {
+    step: 2,
+    partId: "PN-4200-02",
+    color: "#FFD100",
+    partName: "L/R Side Chassis Rails",
+    qty: "2 EA",
+    en: {
+      title: "Cleco Pin & Blind-Rivet Side Chassis Rails",
+      desc: "Align Left Rail (PN-4200-02L) and Right Rail (PN-4200-02R) along base flange holes. Insert 2 Cleco pins at corners first, then pull 8 blind pop rivets per side.",
+      tool: "Pneumatic Riveter · 1/8" Pop Rivet (x16)",
+      spec: "Flush Mandrel Break · 0 Gap",
+      delta: "Rev 1 Floor Delta: CAD had rear-to-front riveting; floor veteran pins corners with Clecos first to stop 0.4mm bow."
+    },
+    es: {
+      title: "Alineación con Pines Cleco y Remachado Lateral",
+      desc: "Alinee los rieles izquierdo (PN-4200-02L) y derecho (PN-4200-02R) con la brida base. Inserte 2 pines Cleco en las esquinas primero y aplique 8 remaches pop por lado.",
+      tool: "Remachadora Neumática · Remache 1/8" (x16)",
+      spec: "Ruptura al Ras · Brecha 0",
+      delta: "Rev 1 Piso: Sujetar esquinas con pines Cleco antes de remachar evita pandeo de 0.4 mm."
+    },
+    povImg: "assets/sop/before_fitting.jpg"
+  },
+  {
+    step: 3,
+    partId: "PN-4200-03",
+    color: "#A78BFA",
+    partName: "Center PEM Standoff Bridge",
+    qty: "1 EA",
+    en: {
+      title: "Fasten Center PEM Standoff Stiffener Bridge",
+      desc: "Position center cross-bridge (PN-4200-03) over mid-chassisPEM nuts. Drive 4 M4x8 Torx T20 screws in a cross pattern to lock lateral squareness.",
+      tool: "Electric Torque Driver · Bit T20",
+      spec: "Torque: 1.8 Nm ± 0.1 Nm (x4)",
+      delta: "Rev 1 Floor Tip: Apply blue torque-seal paint stripe across each M4 head immediately after driver click."
+    },
+    es: {
+      title: "Instalación del Puente Central con Tuercas PEM",
+      desc: "Coloque el puente transversal (PN-4200-03) sobre las tuercas PEM centrales. Atornille 4 tornillos M4x8 Torx T20 en patrón cruzado para asegurar escuadra.",
+      tool: "Atornillador de Torque · Punta T20",
+      spec: "Torque: 1.8 Nm ± 0.1 Nm (x4)",
+      delta: "Rev 1 Piso: Marcar cada cabeza M4 con sello azul inmediatamente después del clic de torque."
+    },
+    povImg: "assets/sop/after_fitting.jpg"
+  },
+  {
+    step: 4,
+    partId: "PN-4200-04",
+    color: "#34D399",
+    partName: "Dual PSU Rear Partition Cage",
+    qty: "1 EA",
+    en: {
+      title: "Mount Dual PSU Rear Partition Cage",
+      desc: "Slide PSU divider cage (PN-4200-04) into rear guide slots until locking tabs click. Fasten 6 M3 countersunk screws along base and right sidewall.",
+      tool: "Torque Driver · Phillips #1",
+      spec: "Torque: 1.1 Nm ± 0.1 Nm (x6)",
+      delta: "Rev 1 Floor Tip: Listen for rear sheet-metal tab snap before driving bottom M3 screws."
+    },
+    es: {
+      title: "Montaje de Jaula Divisor Trasera para Fuentes (PSU)",
+      desc: "Deslice la jaula divisora (PN-4200-04) en las ranuras guía traseras hasta escuchar el clic. Fije 6 tornillos M3 avellanados en la base y pared derecha.",
+      tool: "Atornillador de Torque · Phillips #1",
+      spec: "Torque: 1.1 Nm ± 0.1 Nm (x6)",
+      delta: "Rev 1 Piso: Confirmar clic de lengüeta trasera antes de atornillar la base."
+    },
+    povImg: "assets/sop/manifold.jpg"
+  },
+  {
+    step: 5,
+    partId: "PN-4200-05",
+    color: "#F472B6",
+    partName: "Rear I/O Shield & Fan Bulkhead",
+    qty: "1 EA",
+    en: {
+      title: "Install Rear I/O Bulkhead & EMI Gasket Check",
+      desc: "Seat rear I/O panel (PN-4200-05) flush against back flange without pinching conductive EMI mesh gasket. Secure with 6 flush pop rivets.",
+      tool: "Pneumatic Riveter · Feeler Gauge",
+      spec: "EMI Gasket Compression ≥ 85%",
+      delta: "Rev 1 Floor Tip: Run gloved finger along bottom EMI strip to confirm zero tear."
+    },
+    es: {
+      title: "Instalación de Panel Trasero I/O y Empaque EMI",
+      desc: "Asiente el panel trasero I/O (PN-4200-05) contra la brida sin pellizcar el empaque conductivo EMI. Asegure con 6 remaches pop al ras.",
+      tool: "Remachadora · Galga de Espesores",
+      spec: "Compresión EMI ≥ 85%",
+      delta: "Rev 1 Piso: Revisar al tacto la tira inferior EMI para descartar pellizcos."
+    },
+    povImg: "assets/sop/pov_connector.jpg"
+  },
+  {
+    step: 6,
+    partId: "PN-4200-06",
+    color: "#FB923C",
+    partName: "Front Rack Ears & Ground Stud QA",
+    qty: "2 EA",
+    en: {
+      title: "Torque Front Rack-Mount Ears & Continuity QA",
+      desc: "Attach Left/Right cast aluminum rack handles (PN-4200-06) with 4 M5 screws. Verify chassis-to-ground-stud resistance below 0.1 Ohm and scan traveler barcode.",
+      tool: "Torque Driver M5 · Milliohm Meter",
+      spec: "2.8 Nm · Ground < 0.1 Ω",
+      delta: "Rev 1 Floor Tip: Auto-logs serial barcode + torque pass to station traveler."
+    },
+    es: {
+      title: "Torque de Orejas Frontales de Rack y Prueba de Tierra",
+      desc: "Fije las agarraderas frontales de aluminio (PN-4200-06) con 4 tornillos M5. Verifique resistencia a tierra menor a 0.1 Ohm y escanee código de barras.",
+      tool: "Atornillador M5 · Miliohmetro",
+      spec: "2.8 Nm · Tierra < 0.1 Ω",
+      delta: "Rev 1 Piso: Registra código de serie y aprobación QA automáticamente."
+    },
+    povImg: "assets/sop/gauge_100psi.jpg"
+  }
+];
+
+let currentStep = 1;
+let currentLang = "en";
+let currentRev = "rev0";
+let explodeFactor = 0.28;
+let targetExplode = 0.28;
+
+function renderUI() {
+  // Render BOM List
+  const bomEl = document.getElementById("bom-list");
+  bomEl.innerHTML = STEPS_DATA.map(s => `
+    <div class="bom-item ${s.step === currentStep ? 'active' : ''}" onclick="selectStep(${s.step})">
+      <div class="bom-left">
+        <div class="part-dot" style="background:${s.color}"></div>
+        <div>
+          <div class="part-name">${s.partName}</div>
+          <div class="part-pn">${s.partId} · Step 0${s.step}</div>
+        </div>
+      </div>
+      <div class="part-qty">${s.qty}</div>
+    </div>
+  `).join("");
+
+  // Render Work Instruction Steps
+  const wiEl = document.getElementById("wi-steps-container");
+  wiEl.innerHTML = STEPS_DATA.map(s => {
+    const copy = s[currentLang];
+    const isAct = s.step === currentStep;
+    const sourceBadge = currentRev === "rev0"
+      ? `CAD EXPLODED VIEW · ${s.partId}`
+      : `REV 1 POV SYNCED · Z87 GLASSES`;
+    return `
+      <div class="step-card ${isAct ? 'active' : ''}" id="step-card-${s.step}" onclick="selectStep(${s.step})">
+        <div class="step-top">
+          <span class="step-num">STEP 0${s.step} · ${s.partId}</span>
+          <span class="step-source-tag" style="${currentRev === 'rev1' ? 'color:#4ADE80;background:rgba(34,197,94,0.14);' : ''}">${sourceBadge}</span>
+        </div>
+        <div class="step-name">${copy.title}</div>
+        <div class="step-desc">${copy.desc}</div>
+        <div class="step-specs">
+          <span class="spec-chip">🔧 ${copy.tool}</span>
+          <span class="spec-chip torque">⚡ ${copy.spec}</span>
+          ${currentRev === "rev1" ? `<span class="spec-chip delta">✓ ${copy.delta}</span>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // Update HUD
+  const act = STEPS_DATA.find(s => s.step === currentStep);
+  const actCopy = act[currentLang];
+  document.getElementById("hud-step-tag").textContent =
+    `STEP 0${act.step} / 06 · ${act.partId} (${act.partName.toUpperCase()})`;
+  document.getElementById("hud-step-title").textContent = actCopy.title;
+
+  // Update Rev 1 Card if visible
+  document.getElementById("rev1-img").src = act.povImg;
+  document.getElementById("rev1-delta-note").innerHTML = `<strong>${actCopy.delta}</strong>`;
+}
+
+function selectStep(stepNum) {
+  currentStep = stepNum;
+  renderUI();
+  update3DHighlight();
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById("lang-en").classList.toggle("active", lang === "en");
+  document.getElementById("lang-es").classList.toggle("active", lang === "es");
+  document.getElementById("wi-main-title").textContent =
+    lang === "en"
+      ? "2U Rack Server Chassis Sheet-Metal Subassembly"
+      : "Subensamble de Chasis Metálico 2U para Servidor";
+  renderUI();
+}
+
+function setRevisionMode(rev) {
+  currentRev = rev;
+  document.getElementById("btn-rev0").className = "rev-btn " + (rev === "rev0" ? "active-rev0" : "");
+  document.getElementById("btn-rev1").className = "rev-btn " + (rev === "rev1" ? "active-rev1" : "");
+  document.getElementById("rev1-card").classList.toggle("visible", rev === "rev1");
+  document.getElementById("wi-doc-id").textContent =
+    rev === "rev0"
+      ? "WI-CADREX-4200 · REV 0 (PRE-PART CAD DRAFT)"
+      : "WI-CADREX-4200 · REV 1 (FIRST-ARTICLE FLOOR VERIFIED)";
+  document.getElementById("wi-status-pill").textContent =
+    rev === "rev0" ? "GENERATED IN 2M 40S" : "FLOOR POV + CAD SYNCED";
+  document.getElementById("wi-status-pill").style.color =
+    rev === "rev0" ? "#FFD100" : "#4ADE80";
+  renderUI();
+}
+
+function selectInputMethod(mode) {
+  document.getElementById("pill-cad").classList.toggle("active", mode === "cad");
+  document.getElementById("pill-screen").classList.toggle("active", mode === "screen");
+  if (mode === "cad") {
+    document.getElementById("upload-filename").textContent = "CX-4200_2U_Server_Chassis.SLDASM";
+    document.getElementById("upload-meta").textContent = "SolidWorks Assembly · 32 Sheet-Metal Parts + Hardware BOM";
+  } else {
+    document.getElementById("upload-filename").textContent = "SolidWorks_Exploded_Walkthrough.mp4";
+    document.getElementById("upload-meta").textContent = "ME Screen Recording (02:45) + Voice Narration → AI Sequenced";
+  }
+}
+
+function handleCustomFileUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  document.getElementById("upload-filename").textContent = file.name;
+  document.getElementById("upload-meta").textContent = `Uploaded ${(file.size / 1024).toFixed(1)} KB · Parsing CAD Hierarchy & Fasteners...`;
+  runAiSequenceAnimation();
+}
+
+function runAiSequenceAnimation() {
+  targetExplode = 0.85;
+  document.getElementById("explode-slider").value = 85;
+  document.getElementById("explode-pct").textContent = "85%";
+  let s = 1;
+  const iv = setInterval(() => {
+    selectStep(s);
+    s++;
+    if (s > 6) {
+      clearInterval(iv);
+      targetExplode = 0.32;
+      document.getElementById("explode-slider").value = 32;
+      document.getElementById("explode-pct").textContent = "32%";
+    }
+  }, 450);
+}
+
+function switchMainTab(tab) {
+  document.getElementById("tab-demo").classList.toggle("active", tab === "demo");
+  document.getElementById("tab-onepager").classList.toggle("active", tab === "onepager");
+  document.getElementById("view-demo").style.display = tab === "demo" ? "grid" : "none";
+  const op = document.getElementById("view-onepager");
+  op.style.display = tab === "onepager" ? "flex" : "none";
+  if (tab === "onepager") {
+    const scale = Math.min((window.innerWidth - 60) / 1920, (window.innerHeight - 100) / 1080);
+    const iframe = document.getElementById("onepager-iframe");
+    iframe.style.transform = `scale(${scale})`;
+  }
+}
+
+/* ==========================================================================
+   THREE.JS REAL 3D SHEET-METAL SERVER CHASSIS CAD ASSEMBLY
+   ========================================================================== */
+let scene, camera, renderer, chassisGroup;
+const partMeshes = {};
+
+function init3D() {
+  const wrap = document.getElementById("cad-canvas-wrap");
+  const w = wrap.clientWidth || 900;
+  const h = wrap.clientHeight || 700;
+
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 100);
+  camera.position.set(6.5, 4.8, 7.8);
+  camera.lookAt(0, 0.2, 0);
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setSize(w, h);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  wrap.appendChild(renderer.domElement);
+
+  // CAD Studio Lighting + Grid
+  const amb = new THREE.AmbientLight(0xffffff, 0.65);
+  scene.add(amb);
+  const dir1 = new THREE.DirectionalLight(0xfff8e7, 0.95);
+  dir1.position.set(8, 12, 8);
+  scene.add(dir1);
+  const dir2 = new THREE.DirectionalLight(0x38bdf8, 0.45);
+  dir2.position.set(-8, -4, -6);
+  scene.add(dir2);
+
+  const grid = new THREE.GridHelper(12, 24, 0x333842, 0x1e2028);
+  grid.position.y = -1.35;
+  scene.add(grid);
+
+  chassisGroup = new THREE.Group();
+  scene.add(chassisGroup);
+
+  function addCadPart(stepNum, geom, basePos, explodeVec, hexColor) {
+    const group = new THREE.Group();
+    const mat = new THREE.MeshStandardMaterial({
+      color: hexColor,
+      metalness: 0.45,
+      roughness: 0.35,
+      transparent: true,
+      opacity: 0.92
+    });
+    const mesh = new THREE.Mesh(geom, mat);
+    group.add(mesh);
+
+    const edges = new THREE.EdgesGeometry(geom);
+    const lineMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 });
+    const wire = new THREE.LineSegments(edges, lineMat);
+    group.add(wire);
+
+    group.position.copy(basePos);
+    group.userData = { basePos: basePos.clone(), explodeVec: explodeVec.clone(), stepNum, mat, lineMat };
+    chassisGroup.add(group);
+    if (!partMeshes[stepNum]) partMeshes[stepNum] = [];
+    partMeshes[stepNum].push(group);
+  }
+
+  // Step 1: 16GA Base Pan (4.4 x 0.12 x 5.4)
+  addCadPart(1, new THREE.BoxGeometry(4.4, 0.12, 5.4), new THREE.Vector3(0, -0.5, 0), new THREE.Vector3(0, -1.1, 0), 0x38bdf8);
+
+  // Step 2: Left & Right Sheet-Metal Side Chassis Rails
+  addCadPart(2, new THREE.BoxGeometry(0.14, 1.15, 5.4), new THREE.Vector3(-2.15, 0.12, 0), new THREE.Vector3(-1.6, 0.25, 0), 0xffd100);
+  addCadPart(2, new THREE.BoxGeometry(0.14, 1.15, 5.4), new THREE.Vector3(2.15, 0.12, 0), new THREE.Vector3(1.6, 0.25, 0), 0xffd100);
+
+  // Step 3: Center PEM Standoff Bridge
+  addCadPart(3, new THREE.BoxGeometry(4.15, 0.28, 0.45), new THREE.Vector3(0, 0.25, 0.2), new THREE.Vector3(0, 1.55, 0), 0xa78bfa);
+
+  // Step 4: Dual PSU Rear Partition Cage
+  addCadPart(4, new THREE.BoxGeometry(1.55, 1.02, 2.1), new THREE.Vector3(1.22, 0.08, -1.55), new THREE.Vector3(0.8, 1.35, -0.9), 0x34d399);
+
+  // Step 5: Rear I/O Shield & Fan Bulkhead
+  addCadPart(5, new THREE.BoxGeometry(4.36, 1.12, 0.14), new THREE.Vector3(0, 0.12, -2.68), new THREE.Vector3(0, 0.4, -1.85), 0xf472b6);
+
+  // Step 6: Front Rack-Mount Ears & Handles
+  addCadPart(6, new THREE.BoxGeometry(0.32, 1.14, 0.35), new THREE.Vector3(-2.32, 0.12, 2.65), new THREE.Vector3(-0.9, 0.2, 1.65), 0xfb923c);
+  addCadPart(6, new THREE.BoxGeometry(0.32, 1.14, 0.35), new THREE.Vector3(2.32, 0.12, 2.65), new THREE.Vector3(0.9, 0.2, 1.65), 0xfb923c);
+  addCadPart(6, new THREE.BoxGeometry(4.36, 0.98, 0.12), new THREE.Vector3(0, 0.08, 2.68), new THREE.Vector3(0, 0.2, 1.45), 0xfb923c);
+
+  // Mouse Orbit Controls (lightweight built-in)
+  let isDragging = false, prevX = 0, prevY = 0;
+  let rotY = 0.58, rotX = 0.34, dist = 9.6;
+
+  function updateCamPos() {
+    camera.position.x = dist * Math.sin(rotY) * Math.cos(rotX);
+    camera.position.y = dist * Math.sin(rotX);
+    camera.position.z = dist * Math.cos(rotY) * Math.cos(rotX);
+    camera.lookAt(0, 0.1, 0);
+  }
+  updateCamPos();
+
+  wrap.addEventListener("mousedown", e => { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
+  window.addEventListener("mouseup", () => { isDragging = false; });
+  window.addEventListener("mousemove", e => {
+    if (!isDragging) return;
+    rotY -= (e.clientX - prevX) * 0.007;
+    rotX = Math.max(-0.2, Math.min(1.25, rotX + (e.clientY - prevY) * 0.007));
+    prevX = e.clientX; prevY = e.clientY;
+    updateCamPos();
+  });
+  wrap.addEventListener("wheel", e => {
+    e.preventDefault();
+    dist = Math.max(5.2, Math.min(15, dist + e.deltaY * 0.005));
+    updateCamPos();
+  }, { passive: false });
+
+  window.resetCamera = function() {
+    rotY = 0.58; rotX = 0.34; dist = 9.6;
+    updateCamPos();
+  };
+
+  window.addEventListener("resize", () => {
+    const nw = wrap.clientWidth, nh = wrap.clientHeight;
+    if (!nw || !nh) return;
+    camera.aspect = nw / nh;
+    camera.updateProjectionMatrix();
+    renderer.setSize(nw, nh);
+  });
+
+  update3DHighlight();
+  animate();
+}
+
+function update3DHighlight() {
+  Object.keys(partMeshes).forEach(k => {
+    const sNum = parseInt(k, 10);
+    partMeshes[k].forEach(g => {
+      if (sNum === currentStep) {
+        g.userData.mat.opacity = 0.98;
+        g.userData.mat.emissive = new THREE.Color(0x282000);
+        g.userData.lineMat.color = new THREE.Color(0xffd100);
+        g.userData.lineMat.opacity = 1.0;
+      } else if (sNum < currentStep) {
+        g.userData.mat.opacity = 0.48;
+        g.userData.mat.emissive = new THREE.Color(0x000000);
+        g.userData.lineMat.color = new THREE.Color(0xffffff);
+        g.userData.lineMat.opacity = 0.35;
+      } else {
+        g.userData.mat.opacity = 0.18;
+        g.userData.mat.emissive = new THREE.Color(0x000000);
+        g.userData.lineMat.color = new THREE.Color(0x888888);
+        g.userData.lineMat.opacity = 0.2;
+      }
+    });
+  });
+}
+
+function toggleExplode() {
+  targetExplode = targetExplode > 0.4 ? 0.0 : 0.85;
+  const pct = Math.round(targetExplode * 100);
+  document.getElementById("explode-slider").value = pct;
+  document.getElementById("explode-pct").textContent = pct + "%";
+}
+
+function updateExplodeSlider(val) {
+  targetExplode = parseInt(val, 10) / 100;
+  document.getElementById("explode-pct").textContent = val + "%";
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+  explodeFactor += (targetExplode - explodeFactor) * 0.12;
+  Object.values(partMeshes).flat().forEach(g => {
+    const b = g.userData.basePos;
+    const v = g.userData.explodeVec;
+    g.position.set(
+      b.x + v.x * explodeFactor,
+      b.y + v.y * explodeFactor,
+      b.z + v.z * explodeFactor
+    );
+  });
+  chassisGroup.rotation.y += 0.0012;
+  renderer.render(scene, camera);
+}
+
+renderUI();
+init3D();
+</script>
+</body>
+</html>

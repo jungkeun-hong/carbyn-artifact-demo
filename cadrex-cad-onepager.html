@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadrex × Carbyn · Pre-Part CAD to Shop-Floor Work Instruction (1-Pager)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Quantico:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --color-bg: #0B0B0C;
+    --color-surface: #17171A;
+    --color-text: #F4F4F2;
+    --color-muted: #8C8C8A;
+    --color-line: rgb(255 255 255 / 12%);
+    --color-glass: rgb(255 255 255 / 7%);
+    --color-glass-border: rgb(255 255 255 / 16%);
+    --color-ink: #0B0B0C;
+    --color-primary: #FFD100;
+    --color-deck-body: #D3D3D1;
+    --color-deck-white: #FFFFFF;
+    --color-deck-logo-core: #FFCD11;
+    --color-deck-scrim: rgb(11 11 12 / 82%);
+    --color-deck-panel-top: oklab(28.7% 0.002 -0.007 / 82%);
+    --color-deck-panel-bottom: oklab(20.1% 0.001 -0.004 / 90%);
+    --font-deck: 'Helvetica Now Display', 'Helvetica Neue', Helvetica, 'Pretendard', -apple-system, sans-serif;
+    --font-deck-wordmark: 'Quantico', sans-serif;
+    --font-mono: 'Geist Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #050506;
+    color: var(--color-text);
+    font-family: var(--font-deck);
+    -webkit-font-smoothing: antialiased;
+    padding: 28px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+  .topbar {
+    width: 1920px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 28px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--color-deck-body);
+  }
+  .topbar a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .artboard-wrap {
+    width: 1920px;
+    height: 1080px;
+    position: relative;
+  }
+  .slide {
+    width: 1920px;
+    height: 1080px;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    position: relative;
+    overflow: clip;
+  }
+  @page { size: 1920px 1080px; margin: 0; }
+  @media print {
+    html, body {
+      width: 1920px !important;
+      height: 1080px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background-color: #0B0B0C !important;
+      display: block !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .topbar { display: none !important; }
+    .artboard-wrap, .slide {
+      width: 1920px !important;
+      height: 1080px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div>CADREX × CARBYN · PRE-PART CAD TO SHOP-FLOOR WORK INSTRUCTION (1920×1080 1-PAGER)</div>
+  <div><a href="cadrex-cad-demo.html">Open Interactive 3D CAD → Work Instruction Live Demo →</a></div>
+</div>
+
+<div class="artboard-wrap">
+  <div class="slide" id="slide-01">
+    <!-- Background Gold Wave + Dark Scrim -->
+    <div style="background-image: url(https://app.paper.design/file-assets/01M4DBM7G6CHWH4ZGFCDCDJZPV/01M4DEWNVND870MNJJWF0AVHMF.png); background-position: 50%; background-size: cover; height: 1080px; left: 0; opacity: 0.55; position: absolute; top: 0; width: 1920px;"></div>
+    <div style="background-image: linear-gradient(in oklab 90deg, var(--color-bg) 0%, var(--color-deck-scrim) 58%, rgba(11,11,12,0.55) 100%); height: 1080px; left: 0; position: absolute; top: 0; width: 1920px;"></div>
+
+    <!-- Header Row (x96 y72 W1728) -->
+    <div style="align-items: center; display: flex; justify-content: space-between; left: 96px; position: absolute; top: 72px; width: 1728px;">
+      <div style="color: var(--color-deck-body); font-size: 18px; font-weight: 500; letter-spacing: 0.08em; line-height: 22px;">CADREX × CARBYN · NPI PRE-BUILD TO MULTI-PLANT SCALE</div>
+      <div style="align-items: baseline; display: flex; flex-shrink: 0;">
+        <div style="color: var(--color-deck-white); font-family: var(--font-deck-wordmark); font-size: 42px; font-weight: 700; letter-spacing: -0.06em; line-height: 42px;">C</div>
+        <svg width="29" height="29" viewBox="0 0 134.8 133.4" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; flex-shrink: 0;">
+          <polygon points="67.4 0 0 133.4 32.8 133.4 67.4 64.9 101.8 133.4 134.8 133.4" fill="var(--color-deck-white)" />
+          <polygon points="67.5 81.9 48.5 120.2 86.4 120.2" fill="var(--color-deck-logo-core)" />
+        </svg>
+        <div style="color: var(--color-deck-white); font-family: var(--font-deck-wordmark); font-size: 42px; font-weight: 700; letter-spacing: -0.06em; line-height: 42px;">RBYN</div>
+      </div>
+    </div>
+
+    <!-- Lead Headline & Supporting Line -->
+    <div style="color: var(--color-text); font-size: 62px; font-weight: 600; left: 96px; letter-spacing: -0.03em; line-height: 72px; position: absolute; top: 162px; width: 1728px;">Generate Rev 0 from CAD before parts exist. Lock Rev 1 on the first build.</div>
+    <div style="color: var(--color-deck-body); font-size: 27px; left: 96px; line-height: 36px; position: absolute; top: 248px; width: 1728px;">Eliminate 7.5 hours of manual SolidWorks screenshots and PowerPoint formatting per procedure across US NPI and Mexico production lines.</div>
+
+    <!-- 3-Column Closed-Loop Architecture (y316 H520) -->
+    <div style="position: absolute; left: 96px; top: 316px; width: 1728px; height: 520px; display: flex; gap: 28px;">
+
+      <!-- STAGE 01: PRE-PART CAD INTAKE -->
+      <div style="flex: 1; background-image: linear-gradient(in oklab 135deg, var(--color-deck-panel-top) 0%, var(--color-deck-panel-bottom) 100%); border: 1.5px solid rgba(255,209,0,0.55); border-radius: 24px; padding: 34px 36px; display: flex; flex-direction: column; justify-content: space-between;">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="color: var(--color-primary); font-family: var(--font-mono); font-size: 17px; font-weight: 600; letter-spacing: 0.08em;">STAGE 01 · BEFORE PHYSICAL PARTS</div>
+            <div style="background: rgba(255,209,0,0.16); color: var(--color-primary); font-family: var(--font-mono); font-size: 14px; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,209,0,0.4);">REV 0 · CAD DRAFT</div>
+          </div>
+          <div style="color: var(--color-text); font-size: 40px; font-weight: 600; line-height: 46px; letter-spacing: -0.02em;">CAD &amp; BOM to Rev 0 Procedure</div>
+          <div style="color: var(--color-deck-body); font-size: 22px; line-height: 31px;">Upload SolidWorks assembly (<span style="font-family:var(--font-mono);color:#FFF;">.SLDASM / .STEP</span> + BOM CSV) or record a 3-min exploded-view CAD walkthrough.</div>
+
+          <!-- Visual Mini Flow inside Stage 1 -->
+          <div style="background: rgba(11,11,12,0.72); border: 1px solid var(--color-line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; margin-top: 4px;">
+            <div style="display: flex; justify-content: space-between; font-size: 18px; color: var(--color-text);">
+              <span>1. Subassembly &amp; Fastener Tree</span>
+              <span style="font-family: var(--font-mono); color: var(--color-primary);">Auto-Parsed</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 18px; color: var(--color-text);">
+              <span>2. Exploded 3D Step Snapshots</span>
+              <span style="font-family: var(--font-mono); color: var(--color-primary);">Auto-Framed</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 18px; color: var(--color-text);">
+              <span>3. Part #, Rivet &amp; Torque Callouts</span>
+              <span style="font-family: var(--font-mono); color: var(--color-primary);">Mapped to Step</span>
+            </div>
+          </div>
+        </div>
+        <div style="background-color: var(--color-primary); color: var(--color-ink); font-size: 21px; font-weight: 600; padding: 14px 20px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center;">
+          <span>7.5 hrs PowerPoint → 3 min Rev 0</span>
+          <span style="font-family: var(--font-mono); font-size: 18px;">DAY 0 READY</span>
+        </div>
+      </div>
+
+      <!-- STAGE 02: FIRST-ARTICLE FLOOR VALIDATION -->
+      <div style="flex: 1; background-image: linear-gradient(in oklab 135deg, var(--color-deck-panel-top) 0%, var(--color-deck-panel-bottom) 100%); border: 1px solid var(--color-glass-border); border-radius: 24px; padding: 34px 36px; display: flex; flex-direction: column; justify-content: space-between;">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="color: var(--color-primary); font-family: var(--font-mono); font-size: 17px; font-weight: 600; letter-spacing: 0.08em;">STAGE 02 · FIRST PHYSICAL BUILD</div>
+            <div style="background: rgba(255,255,255,0.08); color: var(--color-text); font-family: var(--font-mono); font-size: 14px; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--color-line);">REV 1 · FLOOR VERIFIED</div>
+          </div>
+          <div style="color: var(--color-text); font-size: 40px; font-weight: 600; line-height: 46px; letter-spacing: -0.02em;">First-Article POV Swap &amp; Delta Check</div>
+          <div style="color: var(--color-deck-body); font-size: 22px; line-height: 31px;">When physical parts hit the bench, the lead tech films the first build hands-free on ANSI Z87.1+ safety glasses.</div>
+
+          <div style="background: rgba(11,11,12,0.72); border: 1px solid var(--color-line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; margin-top: 4px;">
+            <div style="display: flex; justify-content: space-between; font-size: 18px; color: var(--color-text);">
+              <span>1. Swap CAD Renders → Real Photos/Clips</span>
+              <span style="font-family: var(--font-mono); color: var(--color-primary);">1-Click Sync</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 18px; color: var(--color-text);">
+              <span>2. Flag CAD vs. Shop-Floor Sequence Delta</span>
+              <span style="font-family: var(--font-mono); color: var(--color-primary);">AI Diff Check</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 18px; color: var(--color-text);">
+              <span>3. Capture Veteran Fixture &amp; Hand Tips</span>
+              <span style="font-family: var(--font-mono); color: var(--color-primary);">Voice-Indexed</span>
+            </div>
+          </div>
+        </div>
+        <div style="background-color: var(--color-surface); border: 1px solid var(--color-glass-border); color: var(--color-text); font-size: 21px; font-weight: 500; padding: 14px 20px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center;">
+          <span>Closes the 6-week NPI edit loop</span>
+          <span style="font-family: var(--font-mono); color: var(--color-primary); font-size: 18px;">AS-BUILT TRUTH</span>
+        </div>
+      </div>
+
+      <!-- STAGE 03: CROSS-BORDER LIFT & SHIFT -->
+      <div style="flex: 1; background-image: linear-gradient(in oklab 135deg, var(--color-deck-panel-top) 0%, var(--color-deck-panel-bottom) 100%); border: 1px solid var(--color-glass-border); border-radius: 24px; padding: 34px 36px; display: flex; flex-direction: column; justify-content: space-between;">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="color: var(--color-primary); font-family: var(--font-mono); font-size: 17px; font-weight: 600; letter-spacing: 0.08em;">STAGE 03 · LIFT &amp; SHIFT PRODUCTION</div>
+            <div style="background: rgba(255,255,255,0.08); color: var(--color-text); font-family: var(--font-mono); font-size: 14px; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--color-line);">US ↔ MONTERREY</div>
+          </div>
+          <div style="color: var(--color-text); font-size: 40px; font-weight: 600; line-height: 46px; letter-spacing: -0.02em;">Instant Spanish &amp; Station Execution</div>
+          <div style="color: var(--color-deck-body); font-size: 22px; line-height: 31px;">Deploy one verified procedure from US engineering (WI / MA) to Monterrey assembly stations with zero re-authoring.</div>
+
+          <div style="background: rgba(11,11,12,0.72); border: 1px solid var(--color-line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; margin-top: 4px;">
+            <div style="display: flex; justify-content: space-between; font-size: 18px; color: var(--color-text);">
+              <span>1. Native Mexican Spanish Voice &amp; Text</span>
+              <span style="font-family: var(--font-mono); color: var(--color-primary);">EN ↔ ES-MX</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 18px; color: var(--color-text);">
+              <span>2. Station QR Code &amp; Rev Lock</span>
+              <span style="font-family: var(--font-mono); color: var(--color-primary);">MES Linkable</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 18px; color: var(--color-text);">
+              <span>3. Export to Tablet, PDF &amp; Customer Template</span>
+              <span style="font-family: var(--font-mono); color: var(--color-primary);">1-Click Export</span>
+            </div>
+          </div>
+        </div>
+        <div style="background-color: var(--color-surface); border: 1px solid var(--color-glass-border); color: var(--color-text); font-size: 21px; font-weight: 500; padding: 14px 20px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center;">
+          <span>500 to 1,000 SOPs/yr scaled across 2 shifts</span>
+          <span style="font-family: var(--font-mono); color: var(--color-primary); font-size: 18px;">AUDIT READY</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Comparison Strip (y862 H92) -->
+    <div style="position: absolute; left: 96px; top: 862px; width: 1728px; height: 92px; background: rgba(23,23,26,0.9); border: 1px solid var(--color-glass-border); border-radius: 20px; padding: 0 36px; display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <span style="font-family: var(--font-mono); font-size: 16px; color: var(--color-primary); background: rgba(255,209,0,0.14); padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255,209,0,0.35);">WHY CARBYN WINS</span>
+        <span style="font-size: 23px; color: var(--color-text); font-weight: 500;">Pure CAD tools stop at engineering theory. Pure video tools wait for physical parts. <strong style="color: var(--color-primary);">Carbyn connects Day-0 CAD to Day-1 shop-floor reality.</strong></span>
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 20px; color: var(--color-primary); font-weight: 600;">$17K / plant · vs. $200K legacy CAD-MES</div>
+    </div>
+
+    <!-- Footer Row -->
+    <div style="border-top: 1px solid var(--color-line); bottom: 48px; display: flex; justify-content: space-between; left: 96px; padding-top: 14px; position: absolute; width: 1728px;">
+      <div style="color: var(--color-deck-body); font-size: 17px; line-height: 22px;">CADREX × CARBYN · PRE-BUILD CAD TO FIRST-ARTICLE WORK INSTRUCTION ARCHITECTURE · DEC 2026</div>
+      <div style="color: var(--color-deck-body); font-size: 17px; line-height: 22px; font-family: var(--font-mono);">01 / 01</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
